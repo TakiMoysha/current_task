@@ -1,0 +1,18 @@
+# i3status configuration for current-taskd
+# Add this to your ~/.config/i3status/config
+
+order += "read_file current_task"
+
+read_file current_task {
+    path = "/tmp/current_task_cache"
+    format = "📋 %content"
+    format_bad = "📋 No task"
+    max_characters = 50
+}
+
+# Alternative using direct command execution (for i3status-rust)
+# [[block]]
+# block = "custom"
+# command = "current-taskd get"
+# interval = 30
+# format = "📋 $text.str()"
